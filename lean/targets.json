@@ -24,6 +24,30 @@
           "value": "猜想精确刻画了这个由隐式方程定义的级数中系数为奇数的正下标。这些下标的二进制展开恰有一个数位为 1。"
         }
       },
+      "review": {
+        "boundary_cases": "The generating series includes degree zero with constant coefficient 1. The parity claim starts at n = 1, which is 2^0.",
+        "correspondence": {
+          "conclusion": "For every positive n, its coefficient is odd if and only if n = 2^k for some nonnegative integer k. Target lines 12–13 retain both implications and the same quantifiers.",
+          "correspondence": "The fixed generating_equation declaration supplies a witness to the antecedents. The fixed generating_unique declaration identifies all such series with generatingSeries, whose coefficients are a n. Hence the universal Lean encoding captures the parity claim for the source series.",
+          "definitions": "NAME and FORMULA (1) give the equation, and EXAMPLE gives the meaning of coefficientwise absolute value. Target lines 4–5 and 9–11 preserve the integer series, products, square, reciprocal, and coefficientwise operation.",
+          "hypotheses": "FORMULA (1) fixes the ordinary integer generating series and forces constant coefficient 1. Lean encodes that equation and normalization, and requires a positive index for the parity assertion.",
+          "reviewer": "site-review-8PN6FXSWuI6uYVKQh_3VDurf1Xe9fQS-LLnzW1e-X4Y",
+          "scope": "The parity biconditional in COMMENTS line 200 is the sole explicit conjecture. Lines 202 and 204 record distinct analytical assertions, and EXAMPLE line 299 records an observation about signs.",
+          "source_statement": "OEIS A380710, COMMENTS paragraph 1, archived HTML line 200, states that for n > 0, a(n) is odd iff n is a power of 2. The frozen README lines 5–16 retain the whole assertion."
+        },
+        "dependencies": "The target imports Mathlib for PowerSeries, the unit inverse, coefficient extraction, and Odd. The separate reference solution imports the pinned TrureTuring module and invokes generating_unique and hanna_conjecture.",
+        "domains": "A is an ordinary formal power series over the integers. The coefficient index is positive, and the power-of-two exponent ranges over all naturals.",
+        "evidence": {
+          "audit_sha256": "fa8cd49a343ca9d812f5f963af53dc772a62bc6ce5246c4da59fb388028b56fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dea7f04d117b42ba1ab48fcb355c980e6e0dbee539bc04383d1ede488250f8fe"
+        },
+        "nonvacuity": "The fixed generating_equation declaration gives an actual witness to both series antecedents. The OEIS prefix gives odd coefficients at indices 1 and 2 and an even coefficient at index 3.",
+        "preparer": "site-publication-dabfef444dd3f1c44a4088a35ff53239a36413bc",
+        "reviewer": "site-review-8PN6FXSWuI6uYVKQh_3VDurf1Xe9fQS-LLnzW1e-X4Y",
+        "source_sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b",
+        "target_digest": "ca69cea08770aec4ade3c3c168317bc97c4caaf958ea0dd040ce96eae05154f0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "dabfef444dd3f1c44a4088a35ff53239a36413bc",
         "sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca69cea08770aec4ade3c3c168317bc97c4caaf958ea0dd040ce96eae05154f0"
     }
   }
