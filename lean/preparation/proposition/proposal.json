@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A380710, defined by",
+      "id": "integer-generating-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a formal series $\\sum_{m\\ge 0}c_m x^m$, the operator $\\operatorname{abs}$ replaces each $c_m$ by $|c_m|$.",
+      "id": "coefficientwise-abs",
+      "lean_fragment": "noncomputable def a380710AbsSeries (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  PowerSeries.mk fun n => |PowerSeries.coeff n A|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equation forces $A(0)=1$, so $A(x)^2$ is invertible in $\\mathbb Z[[x]]$ and the reciprocal denotes its formal inverse.",
+      "id": "normalized-formal-inverse",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 →\n    A = 1 + PowerSeries.X * A * a380710AbsSeries (PowerSeries.invOfUnit (A ^ 2) 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\left(\\frac{1}{A(x)^2}\\right).\n$$",
+      "id": "defining-equation",
+      "lean_fragment": "A = 1 + PowerSeries.X * A * a380710AbsSeries (PowerSeries.invOfUnit (A ^ 2) 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, prove that\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\nn=2^k\\ \\text{for some integer }k\\ge 0.\n$$",
+      "id": "positive-index-parity",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dabfef444dd3f1c44a4088a35ff53239a36413bc",
+  "reading": {
+    "en": {
+      "contribution": "The formal target captures the entire biconditional for the unique normalized series. The pinned TrureTuring uniqueness and parity declarations give a reference proof.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A380710, COMMENTS paragraph 1. The AUTHOR line dates the entry to 18 February 2025. The later formal proof is credited to the TrureTuring project at the cited commit.",
+      "motivation": "Hanna asks which positive indices have odd coefficients in the integer series defined by a formal inverse and coefficientwise absolute value.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A380710, defined by\n\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\left(\\frac{1}{A(x)^2}\\right).\n$$\n\nFor every positive integer $n$, prove that\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\nn=2^k\\ \\text{for some integer }k\\ge 0.\n$$",
+      "title": "Hanna’s power-of-two parity conjecture for OEIS A380710"
+    },
+    "zh": {
+      "contribution": "冻结目标保留唯一归一化级数上所有正下标的双向等价。固定版 TrureTuring 的唯一性定理与奇偶性定理共同给出引用证明。",
+      "credit": "原猜想由 Paul D. Hanna 在 OEIS A380710 的 COMMENTS 第一段提出。AUTHOR 栏记录的条目日期为 2025 年 2 月 18 日。后续形式化证明归于所引固定提交中的 TrureTuring 项目。",
+      "motivation": "方程用平方的形式逆与逐系数绝对值定义一个整数数列。Hanna 要求精确刻画哪些正下标的系数为奇数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A380710 的普通生成级数，满足\n\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\left(\\frac{1}{A(x)^2}\\right).\n$$\n\n证明对每个正整数 $n$，$a(n)$ 为奇数当且仅当存在非负整数 $k$ 使得 $n=2^k$。",
+      "title": "Hanna 的 OEIS A380710 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114948-E1A0-HannaA380710PowerOfTwoParity",
+  "review_scope": {
+    "boundary_cases": "The generating series includes degree zero with constant coefficient 1. The parity claim starts at n = 1, which is 2^0.",
+    "correspondence": {
+      "conclusion": "For every positive n, its coefficient is odd if and only if n = 2^k for some nonnegative integer k. Target lines 12–13 retain both implications and the same quantifiers.",
+      "correspondence": "The fixed generating_equation declaration supplies a witness to the antecedents. The fixed generating_unique declaration identifies all such series with generatingSeries, whose coefficients are a n. Hence the universal Lean encoding captures the parity claim for the source series.",
+      "definitions": "NAME and FORMULA (1) give the equation, and EXAMPLE gives the meaning of coefficientwise absolute value. Target lines 4–5 and 9–11 preserve the integer series, products, square, reciprocal, and coefficientwise operation.",
+      "hypotheses": "FORMULA (1) fixes the ordinary integer generating series and forces constant coefficient 1. Lean encodes that equation and normalization, and requires a positive index for the parity assertion.",
+      "reviewer": "site-review-8PN6FXSWuI6uYVKQh_3VDurf1Xe9fQS-LLnzW1e-X4Y",
+      "scope": "The parity biconditional in COMMENTS line 200 is the sole explicit conjecture. Lines 202 and 204 record distinct analytical assertions, and EXAMPLE line 299 records an observation about signs.",
+      "source_statement": "OEIS A380710, COMMENTS paragraph 1, archived HTML line 200, states that for n > 0, a(n) is odd iff n is a power of 2. The frozen README lines 5–16 retain the whole assertion."
+    },
+    "dependencies": "The target imports Mathlib for PowerSeries, the unit inverse, coefficient extraction, and Odd. The separate reference solution imports the pinned TrureTuring module and invokes generating_unique and hanna_conjecture.",
+    "domains": "A is an ordinary formal power series over the integers. The coefficient index is positive, and the power-of-two exponent ranges over all naturals.",
+    "nonvacuity": "The fixed generating_equation declaration gives an actual witness to both series antecedents. The OEIS prefix gives odd coefficients at indices 1 and 2 and an even coefficient at index 3.",
+    "preparer": "site-publication-dabfef444dd3f1c44a4088a35ff53239a36413bc",
+    "reviewer": "site-review-8PN6FXSWuI6uYVKQh_3VDurf1Xe9fQS-LLnzW1e-X4Y",
+    "source_sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b",
+    "target_digest": "ca69cea08770aec4ade3c3c168317bc97c4caaf958ea0dd040ce96eae05154f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A380710, COMMENTS, first paragraph. “Conjecture: for n > 0, a(n) is odd iff n is a power of 2.” Definition in NAME and FORMULA (1). Coefficientwise absolute value is illustrated in EXAMPLE, RELATED SERIES.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A380710. TrureTuring proved the parity equivalence in D5.S1.Recurrence.Invariants.AbsoluteReciprocalSquareParity.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The same file proves existence and uniqueness of the integer series satisfying the OEIS equation. The reference proof uses uniqueness to identify the coefficients of any normalized solution with those in the parity theorem.",
+    "revision": "dabfef444dd3f1c44a4088a35ff53239a36413bc",
+    "sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b"
+  },
+  "source_digest": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b",
+  "sources": {
+    "README.md": {
+      "sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Take the absolute value of each coefficient. -/\nnoncomputable def a380710AbsSeries (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  PowerSeries.mk fun n => |PowerSeries.coeff n A|\n\n/-- Hanna's parity conjecture for OEIS A380710 at every positive index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = 1 + PowerSeries.X * A * a380710AbsSeries (PowerSeries.invOfUnit (A ^ 2) 1) →\n    ∀ n : ℕ, 0 < n →\n      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "ca69cea08770aec4ade3c3c168317bc97c4caaf958ea0dd040ce96eae05154f0"
+  },
+  "target_id": "proposition"
+}

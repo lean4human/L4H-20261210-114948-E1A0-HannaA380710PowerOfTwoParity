@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is present in the series. The positive-index restriction applies to the parity assertion.",
+      "clause": "integer-generating-series",
+      "conclusion": "Odd is applied to the integer coefficient of A at the same index n as in the source notation a(n).",
+      "definitions": "FORMULA introduces a(n) as the nth coefficient of A. PowerSeries.coeff n A extracts that integer coefficient.",
+      "dependencies": "Mathlib supplies the series carrier and coefficient map. The fixed generatingSeries declaration is PowerSeries.mk a.",
+      "hypotheses": "The series starts at degree zero, and the normalization and equation identify which series has its coefficients tested.",
+      "nonvacuity": "The fixed generating_equation declaration gives an integer series satisfying the normalization and equation.",
+      "quantifiers": "The universal quantifier covers integer formal series, with antecedents selecting the series specified by the source.",
+      "scope_and_credit": "This clause binds Hanna’s source series in OFFSET and FORMULA to the corresponding integer series and coefficients in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coefficient equal to zero stays zero. A normalized constant coefficient 1 also stays 1.",
+      "clause": "coefficientwise-abs",
+      "conclusion": "The output integer coefficients are the magnitudes of their respective input coefficients.",
+      "definitions": "The input coefficient c_m becomes its integer absolute value at the same index, as stated in the frozen README.",
+      "dependencies": "The helper uses Mathlib’s PowerSeries.mk and PowerSeries.coeff, just as the fixed absSeries at lines 17–18 does.",
+      "hypotheses": "This operation accepts any integer formal series and acts on the inverse of A squared in the defining equation.",
+      "nonvacuity": "OEIS EXAMPLE lines 285–289 exhibit the coefficient of x changing from negative one to positive one.",
+      "quantifiers": "PowerSeries.mk fun n assigns an output coefficient independently at every natural index, including degree zero.",
+      "scope_and_credit": "Hanna’s EXAMPLE, RELATED SERIES, supplies the meaning of abs. The local helper implements that operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the x factor makes the product contribute zero. A and A squared consequently both have constant coefficient 1.",
+      "clause": "normalized-formal-inverse",
+      "conclusion": "The Lean hypotheses identify the normalized solution and ensure the reciprocal is the formal inverse of the whole square.",
+      "definitions": "The square of a series with constant coefficient 1 is a unit. Its inverse is represented by invOfUnit with coefficient unit 1.",
+      "dependencies": "Mathlib’s invOfUnit and coefficient unit 1 occur identically in the target and the fixed upstream existence and uniqueness declarations.",
+      "hypotheses": "The constant term condition follows from the source equation because the second summand is divisible by x.",
+      "nonvacuity": "The fixed generating_equation theorem proves the normalization and equation together for generatingSeries, witnessing both antecedents.",
+      "quantifiers": "For each series A in the Lean domain the parity conclusion is conditional on the normalization and defining equality.",
+      "scope_and_credit": "The constant term and the reciprocal come from Hanna’s FORMULA (1) and its accompanying example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The x factor makes the product contribute zero at degree zero, yielding the source constant term 1.",
+      "clause": "defining-equation",
+      "conclusion": "Both right-hand sides are one plus the product of x, A, and the coefficientwise absolute value of the reciprocal square.",
+      "definitions": "PowerSeries.X represents x. The last factor is the coefficientwise absolute value of the inverse of A squared.",
+      "dependencies": "The target helper and upstream absSeries have the same coefficient definition. The resulting equation is the premise of generating_unique.",
+      "hypotheses": "The equation is applied with the constant coefficient condition on A in the integer formal series ring.",
+      "nonvacuity": "The fixed generating_equation theorem gives an actual normalized solution of this equation.",
+      "quantifiers": "The Lean antecedent equates whole series, imposing equality in every degree as in OEIS FORMULA (1).",
+      "scope_and_credit": "This is Hanna’s OEIS NAME and FORMULA (1), repeated in EXAMPLE. The upstream module formalizes that same equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is outside the claim. The exponent zero is allowed and gives the first covered index n = 1.",
+      "clause": "positive-index-parity",
+      "conclusion": "The source iff, the English displayed equivalence, Chinese 当且仅当, and the Lean biconditional retain both implications.",
+      "definitions": "Odd is applied to the nth integer coefficient of A. The identity n = 2 ^ k describes the index itself.",
+      "dependencies": "Generating_unique identifies A with generatingSeries. Its nth coefficient is a n, and hanna_conjecture gives the exact biconditional at positive n.",
+      "hypotheses": "A satisfies the normalization and equation. The only extra restriction on the parity index is positivity.",
+      "nonvacuity": "The fixed generating_equation declaration witnesses the series hypotheses, and the source gives a(1) = 1.",
+      "quantifiers": "Every natural n with 0 < n is covered. The existential exponent k ranges over naturals and may depend on n.",
+      "scope_and_credit": "Hanna proposed the conjecture at OEIS COMMENTS line 200. The later proof is the fixed TrureTuring declaration hanna_conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dea7f04d117b42ba1ab48fcb355c980e6e0dbee539bc04383d1ede488250f8fe",
+  "repository": "lean4human/L4H-20261210-114948-E1A0-HannaA380710PowerOfTwoParity",
+  "reviewer_operation": "site-review-8PN6FXSWuI6uYVKQh_3VDurf1Xe9fQS-LLnzW1e-X4Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A380710 entry states one conjecture in COMMENTS paragraph 1, line 200. NAME, OFFSET, the coefficient expansion, FORMULA (1), and EXAMPLE at lines 131, 184, 245–247, and 277–297 define its objects and operations. The five anchored clauses account for the integer coefficient series, coefficientwise absolute value, normalization and formal reciprocal, defining equation, and complete positive-index biconditional with a nonnegative existential exponent. The fixed existence and uniqueness declarations witness and identify the normalized series. The boundary and asymptotic assertions at lines 202 and 204 and the observation at line 299 are distinct from the parity claim and do not state further conjectures in this archived entry.",
+  "source_digest": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b",
+  "target_id": "proposition"
+}
