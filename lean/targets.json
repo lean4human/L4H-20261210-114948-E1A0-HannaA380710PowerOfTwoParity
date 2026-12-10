@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114948-E1A0-HannaA380710PowerOfTwoParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A380710, defined by\n\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\left(\\frac{1}{A(x)^2}\\right).\n$$\n\nFor every positive integer $n$, prove that\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\nn=2^k\\ \\text{for some integer }k\\ge 0.\n$$",
+          "title": "Hanna’s power-of-two parity conjecture for OEIS A380710",
+          "value": "The conjecture identifies the positive indices with odd coefficients in this implicitly defined series. Their binary expansions contain exactly one digit equal to one."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 为 OEIS A380710 的普通生成级数，满足\n\n$$\nA(x)=1+xA(x)\\operatorname{abs}\\!\\left(\\frac{1}{A(x)^2}\\right).\n$$\n\n证明对每个正整数 $n$，$a(n)$ 为奇数当且仅当存在非负整数 $k$ 使得 $n=2^k$。",
+          "title": "Hanna 的 OEIS A380710 奇偶性猜想",
+          "value": "猜想精确刻画了这个由隐式方程定义的级数中系数为奇数的正下标。这些下标的二进制展开恰有一个数位为 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380710, COMMENTS, first paragraph. “Conjecture: for n > 0, a(n) is odd iff n is a power of 2.” Definition in NAME and FORMULA (1). Coefficientwise absolute value is illustrated in EXAMPLE, RELATED SERIES.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A380710. TrureTuring proved the parity equivalence in D5.S1.Recurrence.Invariants.AbsoluteReciprocalSquareParity.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The same file proves existence and uniqueness of the integer series satisfying the OEIS equation. The reference proof uses uniqueness to identify the coefficients of any normalized solution with those in the parity theorem.",
+        "revision": "dabfef444dd3f1c44a4088a35ff53239a36413bc",
+        "sha256": "130b076992d614889d68e1f6e5f37a2d53b4617cdb28e94032b62e3b1da51a3b"
+      },
+      "state": "preparing",
+      "target_digest": "ca69cea08770aec4ade3c3c168317bc97c4caaf958ea0dd040ce96eae05154f0"
+    }
+  }
 }
